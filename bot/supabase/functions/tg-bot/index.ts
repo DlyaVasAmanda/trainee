@@ -7,6 +7,7 @@
 //   /tg-bot?job=setup    — зарегистрировать webhook и меню команд (x-bot-secret)
 //   /tg-bot?job=preview  — тексты для всех подключённых, без отправки (x-bot-secret)
 //   /tg-bot?job=sim      — прогон сценария без отправки в Telegram (x-bot-secret)
+//   /tg-bot?job=sync     — подтянуть программу создателя участникам «личных» команд (x-bot-secret)
 import {
   chartUrl, dk, duelScore, esc, exerciseHistory, findExercise, goalHistory, goalText,
   goalValue, hourPrague, dayPlan, planText, weekStats, weekText, addDays, dowOfKey, type UserData,
@@ -16,7 +17,7 @@ import { applyChanges, askGemini, buildContext, proposalText, validate, type Cha
 import { SIM, kvGet, kvSet, linkOf, links, loadUser, nameOf, once, sb, send, sendPhoto, tg, TOKEN } from "./core.ts";
 import {
   activeWorkout, appLink, createInvite, deleteAsk, deleteDo, handleTeamCb, handleUnlinked, handleWizard, handleWorkoutCb,
-  handleProgramCmd, inviteCommand, logFromText, looksLikeCode, notifyTeam, refreshCatalog, startWorkout, teamCommand, teamOf, teamText, teamTodayLine,
+  handleProgramCmd, inviteCommand, logFromText, looksLikeCode, notifyTeam, refreshCatalog, startWorkout, syncPersonalTeams, teamCommand, teamOf, teamText, teamTodayLine,
 } from "./friends.ts";
 
 const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
@@ -282,6 +283,7 @@ async function handleUpdate(up: any) {
 async function tick(now = Date.now()) {
   const sch = { ...DEFAULT_SCHEDULE, ...((await kvGet<typeof DEFAULT_SCHEDULE>("schedule")) ?? {}) };
   const h = hourPrague(now), today = dk(now), done: string[] = [];
+  done.push(...(await syncPersonalTeams()).map((x) => "sync " + x));
   if (h === sch.morning || h === sch.evening) {
     for (const l of await links()) {
       const u = await loadUser(l.user_id!);
@@ -399,6 +401,7 @@ Deno.serve(async (req) => {
     if (job) {
       if (!s || req.headers.get("x-bot-secret") !== s) return json({ error: "forbidden" }, 403);
       if (job === "preview") return json(await preview());
+      if (job === "sync") return json(await syncPersonalTeams());
       if (job === "sim") {
         // прогон сценария без отправки: { updates: [...] } → какие сообщения бот отправил бы
         const body = await req.json();

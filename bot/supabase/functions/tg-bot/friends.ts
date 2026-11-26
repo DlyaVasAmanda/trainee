@@ -42,6 +42,51 @@ export const looksLikeCode = (s: string) => /^[KF]-?[A-Z0-9]{5}$/.test(normCode(
 const fixCode = (s: string) => { const c = normCode(s); return /^[KF][A-Z0-9]{5}$/.test(c) ? c[0] + "-" + c.slice(1) : c; };
 
 type Team = { code: string; name: string; owner: string | null; template: string; days: number[]; start: string };
+// «личная» команда: template = "p:<id программы создателя>" — участники получают копию его программы по датам
+const isPersonal = (t: Team) => t.template.startsWith("p:");
+async function teamInfo(t: Team): Promise<{ title: string; until: string | null }> {
+  if (!isPersonal(t)) return { title: tplMeta(t.template)?.title ?? t.template, until: null };
+  const p = t.owner ? (await loadUser(t.owner)).program : null;
+  return { title: p?.title ?? "Личная программа", until: p?.goal.date ?? null };
+}
+// скопировать программу создателя участнику: будущие дни — как у создателя (без его весов), прошлые — свои.
+// Возвращает "new" при первой копии, "update" при обновлении, null если ничего не поменялось.
+async function copyOwnerProgram(t: Team, userId: string, owner?: UserData): Promise<"new" | "update" | null> {
+  if (!isPersonal(t) || !t.owner || t.owner === userId) return null;
+  const op = (owner ?? await loadUser(t.owner)).program as any;
+  if (!op || `p:${op.id}` !== t.template) return null;
+  const u = await loadUser(userId), mine = u.program as any, today = dk(Date.now());
+  if (mine?.id === op.id && mine.srcU === op._u) return null;
+  const past = (mine?.id === op.id ? mine.sessions : []).filter((s: any) => s.date < today);
+  const future = op.sessions.filter((s: any) => s.date >= today).map((s: any) => ({
+    ...s, items: s.items.map((i: any) => ({ ...i, scheme: (i.scheme || []).map((g: any) => { const { kg: _kg, ...rest } = g; return rest; }) })),
+  }));
+  const { _u, ...base } = op;
+  await writeProgram(userId, { ...base, base1RM: null, plasma: [], sessions: [...past, ...future], srcU: _u } as any);
+  return mine?.id === op.id ? "update" : "new";
+}
+// раз в час: подтянуть изменения программы создателя всем участникам «личных» команд
+export async function syncPersonalTeams() {
+  const out: string[] = [];
+  const { data: teams } = await sb.from("teams").select("*").like("template", "p:%");
+  for (const t of (teams ?? []) as Team[]) {
+    if (!t.owner) continue;
+    const owner = await loadUser(t.owner);
+    const { data: ms } = await sb.from("team_members").select("user_id").eq("team_code", t.code);
+    for (const m of ms ?? []) {
+      const r = await copyOwnerProgram(t, m.user_id, owner);
+      if (!r) continue;
+      out.push(`${t.code}:${m.user_id}:${r}`);
+      if (r !== "new") continue;
+      const link = await linkByUser(m.user_id), ol = await linkByUser(t.owner);
+      const u = await loadUser(m.user_id), p = owner.program!;
+      const next = u.program?.sessions.find((s) => s.date >= dk(Date.now()));
+      if (link) await send(link.tg_id, `👥 Ты в команде <b>${esc(t.name)}</b> вместе с ${esc(ol ? nameOf(owner, ol) : "создателем")}: теперь у вас один план — «${esc(p.title)}», ${daysText(t.days)}, до ${shortKey(p.goal.date)}.\nСледующая тренировка: ${next ? `${shortKey(next.date)} — ${esc(next.title || "")}` : "—"}.\n\nВеса у каждого свои: бот подскажет их по твоим прошлым подходам. /today — план на сегодня, /team — команда.`, true);
+      if (ol) await send(ol.tg_id, `👋 <b>${esc(link ? nameOf(u, link) : "Новый участник")}</b> теперь в твоей команде «${esc(t.name)}» и идёт по твоему плану. Твоя программа и прогресс не менялись.`);
+    }
+  }
+  return out;
+}
 async function teamByCode(code: string): Promise<Team | null> {
   const { data } = await sb.from("teams").select("*").eq("code", fixCode(code)).maybeSingle();
   return (data as Team) ?? null;
@@ -228,13 +273,14 @@ async function joinTeam(chat: number, tgId: number, userId: string, team: Team) 
   if (cur?.team.code === team.code) return send(chat, "Ты уже в этой команде 🙂 /team");
   if (cur) await leaveTeam(userId, cur, true);
   await sb.from("team_members").insert({ team_code: team.code, user_id: userId });
-  const prog = genProgram(await template(team.template), team.days, team.start);
-  if (prog) await writeProgram(userId, prog);
+  let prog: Program | null;
+  if (isPersonal(team)) { await copyOwnerProgram(team, userId); prog = (await loadUser(userId)).program; }
+  else { prog = genProgram(await template(team.template), team.days, team.start); if (prog) await writeProgram(userId, prog); }
   const t = (await teamOf(userId))!, u = await loadUser(userId);
   const me = nameOf(u, (await linkByUser(userId))!);
   for (const mbr of t.members) if (mbr.link && mbr.user_id !== userId) await send(mbr.link.tg_id, `👋 <b>${esc(me)}</b> вступил(а) в команду «${esc(team.name)}». Вас теперь ${t.members.length}.`);
   const today = dk(Date.now()), next = prog?.sessions.find((s) => s.date >= today);
-  return send(chat, `✅ Ты в команде <b>${esc(team.name)}</b>!\nПрограмма: ${esc(tplMeta(team.template)?.title ?? team.template)}, дни: ${daysText(team.days)}.\nСледующая тренировка: ${next ? `${shortKey(next.date)} — ${esc(next.title || "")}` : "—"}.\n\nВеса у каждого свои: в первую неделю подбираешь их по ощущениям. /team — кто как тренируется.`, true);
+  return send(chat, `✅ Ты в команде <b>${esc(team.name)}</b>!\nПрограмма: ${esc((await teamInfo(team)).title)}, дни: ${daysText(team.days)}.\nСледующая тренировка: ${next ? `${shortKey(next.date)} — ${esc(next.title || "")}` : "—"}.\n\nВеса у каждого свои: в первую неделю подбираешь их по ощущениям. /team — кто как тренируется.`, true);
 }
 
 async function leaveTeam(userId: string, t: NonNullable<Awaited<ReturnType<typeof teamOf>>>, silent = false) {
@@ -265,10 +311,10 @@ export async function teamStatus(t: NonNullable<Awaited<ReturnType<typeof teamOf
 
 export async function teamText(t: NonNullable<Awaited<ReturnType<typeof teamOf>>>, title = "") {
   const today = dk(Date.now()), { rows, streak } = await teamStatus(t, today);
-  const week = Math.max(1, Math.floor(daysBetween(weekStart(t.team.start), today) / 7) + 1);
+  const week = Math.max(1, Math.floor(daysBetween(weekStart(t.team.start), today) / 7) + 1), info = await teamInfo(t.team);
   const lines = [
     `${title || "👥"} <b>${esc(t.team.name)}</b> · код <code>${t.team.code}</code>`,
-    `${esc(tplMeta(t.team.template)?.title ?? t.team.template)} · ${daysText(t.team.days)} · ${today < t.team.start ? `старт ${shortKey(t.team.start)}` : `неделя ${Math.min(week, 12)} из 12`}`,
+    `${esc(info.title)} · ${daysText(t.team.days)} · ${today < t.team.start ? `старт ${shortKey(t.team.start)}` : info.until ? `до ${shortKey(info.until)}` : `неделя ${Math.min(week, 12)} из 12`}`,
     streak ? `🔥 Серия команды: ${streak} нед. подряд все тренировки` : "🔥 Серия: сделайте все тренировки недели всей командой",
     "", "<b>Эта неделя</b>",
   ];
@@ -297,7 +343,7 @@ export async function teamCommand(chat: number, link: Link, arg: string) {
     ]);
   }
   const kb = [[{ text: "📨 Пригласить", callback_data: "ti" }, { text: "🚪 Выйти", callback_data: "tl" }]];
-  if (t.team.owner === userId) kb.unshift([{ text: "📅 Изменить дни", callback_data: "td" }]);
+  if (t.team.owner === userId && !isPersonal(t.team)) kb.unshift([{ text: "📅 Изменить дни", callback_data: "td" }]);
   return sendKb(chat, (await teamText(t)) + (t.team.owner === userId ? "\n\n<i>Ты создатель: можешь менять дни и название (<code>/team name Новое</code>).</i>" : ""), kb);
 }
 
@@ -305,7 +351,7 @@ async function askJoin(chat: number, userId: string, team: Team) {
   const u = await loadUser(userId), cur = await teamOf(userId);
   const { count } = await sb.from("team_members").select("user_id", { count: "exact", head: true }).eq("team_code", team.code);
   const warn = [cur ? `Ты выйдешь из команды «${esc(cur.team.name)}».` : "", u.program ? `Программа «${esc(u.program.title)}» заменится на командную, история тренировок останется.` : ""].filter(Boolean).join("\n");
-  return sendKb(chat, `Вступить в команду <b>${esc(team.name)}</b>?\n${esc(tplMeta(team.template)?.title ?? team.template)} · ${daysText(team.days)} · участников: ${count ?? 0}${warn ? "\n\n⚠️ " + warn : ""}`, [
+  return sendKb(chat, `Вступить в команду <b>${esc(team.name)}</b>?\n${esc((await teamInfo(team)).title)} · ${daysText(team.days)} · участников: ${count ?? 0}${warn ? "\n\n⚠️ " + warn : ""}`, [
     [{ text: "✅ Вступить", callback_data: `tj:${team.code}` }, { text: "Отмена", callback_data: "oc" }],
   ]);
 }
@@ -326,6 +372,7 @@ export async function handleTeamCb(cq: any, link: Link, kind: string, val: strin
   ]);
   if (kind === "tL") { await leaveTeam(userId, t); return editKb(chat, mid, `Ты вышел(ла) из команды «${esc(t.team.name)}».`); }
   if (kind === "td") {
+    if (isPersonal(t.team)) return send(chat, "У этой команды личная программа создателя: дни и упражнения меняются вместе с ней, участникам план обновится сам.");
     if (t.team.owner !== userId) return send(chat, "Менять дни может только создатель команды.");
     const w: Wizard = { mode: "teamdays", tpl: t.team.template, days: [...t.team.days] };
     await kvSet(wizKey(cq.from.id), w);
