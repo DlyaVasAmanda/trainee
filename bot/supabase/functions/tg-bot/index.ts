@@ -16,7 +16,7 @@ import { applyChanges, askGemini, buildContext, proposalText, validate, type Cha
 import { SIM, kvGet, kvSet, linkOf, links, loadUser, nameOf, once, sb, send, sendPhoto, tg, TOKEN } from "./core.ts";
 import {
   activeWorkout, appLink, createInvite, deleteAsk, deleteDo, handleTeamCb, handleUnlinked, handleWizard, handleWorkoutCb,
-  handleProgramCmd, inviteCommand, logFromText, looksLikeCode, notifyTeam, startWorkout, teamCommand, teamOf, teamText, teamTodayLine,
+  handleProgramCmd, inviteCommand, logFromText, looksLikeCode, notifyTeam, refreshCatalog, startWorkout, teamCommand, teamOf, teamText, teamTodayLine,
 } from "./friends.ts";
 
 const GEMINI_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
@@ -196,6 +196,7 @@ async function handleCallback(cq: any) {
 }
 
 async function handleUpdate(up: any) {
+  await refreshCatalog();
   if (up.callback_query) return handleCallback(up.callback_query);
   const m = up.message ?? up.edited_message;
   if (!m?.text || !m.from) return;

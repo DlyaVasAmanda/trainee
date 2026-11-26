@@ -365,13 +365,23 @@ export function duelScore(u: UserData, s: WeekStats) {
 export const hash36 = (s: string) => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0)!; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
 export const exIdFor = (name: string) => "ex-" + hash36(name);
 
-// каталог шаблонов (файлы programs/<id>.json в репозитории приложения)
-export const TEMPLATES = [
+// каталог шаблонов (файлы programs/<id>.json в репозитории приложения).
+// Бот подгружает актуальный список из programs/catalog.json (setTemplates); этот — запасной.
+export type TplMeta = { id: string; title: string; perWeek: number; days: number[]; text: string };
+export let TEMPLATES: TplMeta[] = [
   { id: "novice-fullbody", title: "Новичок: всё тело", perWeek: 3, days: [0, 2, 4], text: "3 тренировки в неделю, всё тело. Учимся технике базовых упражнений." },
   { id: "mass-upper-lower", title: "Масса: верх/низ", perWeek: 4, days: [0, 1, 3, 4], text: "4 тренировки: верх и низ по очереди, 8–12 повторов." },
   { id: "strength-waves", title: "Сила: присед, жим, тяга", perWeek: 4, days: [0, 1, 3, 4], text: "4 тренировки, волны 5–3–1 по RPE, тест максимумов в конце." },
+  { id: "glutes-figure", title: "Ягодицы и фигура", perWeek: 3, days: [0, 3, 5], text: "3 тренировки: ягодицы, ноги, плечи и пресс. Подтянутая фигура без цели похудеть." },
   { id: "home-bodyweight", title: "Дома без железа", perWeek: 3, days: [0, 2, 4], text: "3 тренировки дома, нужны пол, стул и стол или турник." },
-] as const;
+];
+export function setTemplates(list: unknown) {
+  if (!Array.isArray(list)) return;
+  const ok = list.filter((t: any) => t && /^[a-z0-9-]{3,40}$/.test(t.id) && typeof t.title === "string" && Number.isInteger(t.perWeek) && t.perWeek >= 1 && t.perWeek <= 7 &&
+    Array.isArray(t.days) && t.days.length === t.perWeek && t.days.every((d: any) => Number.isInteger(d) && d >= 0 && d <= 6))
+    .map((t: any) => ({ id: t.id, title: String(t.title).slice(0, 40), perWeek: t.perWeek, days: t.days, text: String(t.text ?? "").slice(0, 200) }));
+  if (ok.length) TEMPLATES = ok;
+}
 export const tplMeta = (id: string) => TEMPLATES.find((t) => t.id === id) || null;
 export const DOW_SHORT = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 export const daysText = (d: number[]) => [...d].sort().map((i) => DOW_SHORT[i]).join(", ");

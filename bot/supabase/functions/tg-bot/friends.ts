@@ -4,7 +4,7 @@ import {
 } from "./core.ts";
 import {
   addDays, daysText, dk, esc, exById, exIdFor, findExercise, genProgram, nextOpen, nextTarget, parseLog,
-  plannedSets, progSession, sessionToLog, shortKey, tplMeta, TEMPLATES, weekStart, weekStats, workoutCard, daysBetween,
+  plannedSets, progSession, sessionToLog, setTemplates, shortKey, tplMeta, TEMPLATES, weekStart, weekStats, workoutCard, daysBetween,
   type Program, type UserData, type Workout,
 } from "./logic.ts";
 
@@ -19,6 +19,19 @@ async function template(id: string): Promise<any> {
     } catch (e) { console.error("template", base, e); }
   }
   throw new Error("template not found: " + id);
+}
+
+// список программ из репозитория (programs/catalog.json), обновляется не чаще раза в 10 минут
+let catalogAt = 0;
+export async function refreshCatalog() {
+  if (Date.now() - catalogAt < 10 * 60e3) return;
+  catalogAt = Date.now();
+  for (const base of [SITE, "https://raw.githubusercontent.com/DlyaVasAmanda/trainee/main/"]) {
+    try {
+      const r = await fetch(`${base}programs/catalog.json`, { signal: AbortSignal.timeout(5000) });
+      if (r.ok) { setTemplates(await r.json()); return; }
+    } catch (e) { console.error("catalog", base, e); }
+  }
 }
 
 /* ---------- коды ---------- */
@@ -98,7 +111,7 @@ async function startProgramPick(chat: number, tgId: number, mode: Wizard["mode"]
   const warn = u?.program && mode !== "teamdays" ? `\n\n⚠️ Сейчас у тебя программа «${esc(u.program.title)}». Новая её заменит, история тренировок останется.` : "";
   const text = (mode === "team" ? "<b>Новая команда.</b> Выбери программу, по которой пойдёте вместе:" : "<b>Выбери программу на 12 недель.</b> Первая неделя — калибровка: подбираем рабочие веса по ощущениям.")
     + "\n\n" + TEMPLATES.map((t) => `• <b>${t.title}</b> — ${t.text}`).join("\n") + warn;
-  const kb: any[][] = TEMPLATES.map((t) => [{ text: t.title as string, callback_data: `op:${t.id}` }]);
+  const kb: any[][] = TEMPLATES.map((t) => [{ text: t.title, callback_data: `op:${t.id}` }]);
   kb.push([{ text: "Отмена", callback_data: "oc" }]);
   return msgId ? editKb(chat, msgId, text, kb) : sendKb(chat, text, kb);
 }
