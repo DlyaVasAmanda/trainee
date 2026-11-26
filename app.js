@@ -154,7 +154,7 @@ function cleanProgram(x) {
   }).filter(Boolean).sort((a, b) => a.date < b.date ? -1 : 1);
   if (!sessions.length) return null;
   return {
-    key: 'program', id: vStr(x.id, 80), title: vStr(x.title, 120) || 'Программа', goal, base1RM: vNum(x.base1RM, 1, 500) || goal.kg,
+    key: 'program', id: vStr(x.id, 80), title: vStr(x.title, 120) || 'Программа', goal, base1RM: vNum(x.base1RM, 1, 500),
     chartTitle: vStr(x.chartTitle, 120), days: [...new Set(vArr(x.days, 7).map(d => vInt(d, 0, 6)).filter(d => d != null))].sort(),
     plasma: vArr(x.plasma, 60).map(vDate).filter(Boolean),
     blocks: vArr(x.blocks, 12).map(b => isObj(b) && vDate(b.from) && vDate(b.to) ? { name: vStr(b.name, 60), from: b.from, to: b.to } : null).filter(Boolean),
@@ -521,6 +521,8 @@ const PROGRAMS = [
     text: '12 недель, 4 тренировки: верх и низ по очереди. Каждая мышца дважды в неделю, 8–12 повторов, объём растёт от блока к блоку.' },
   { id: 'strength-waves', template: true, perWeek: 4, days: [0, 1, 3, 4], title: 'Сила: присед, жим, тяга', plate: [['legs', 2], ['chest', 2], ['back', 2], ['shoulders', 1]],
     text: '12 недель, 4 тренировки: присед, жим лёжа, становая, жим стоя. Волны 5–3–1 по RPE, разгрузка каждую 4-ю неделю, тест максимумов в конце.' },
+  { id: 'bench-100', template: true, perWeek: 3, days: [0, 3, 5], title: 'Жим лёжа 100 кг', plate: [['chest', 3], ['triceps', 1], ['back', 2], ['shoulders', 1], ['legs', 1]],
+    text: '12 недель, 3 тренировки: жим с паузой, узкий хват и тяжёлый жим, плюс спина и плечи. Для тех, кто жмёт 90–95 кг на раз. Тест на 100 кг в конце.' },
   { id: 'glutes-figure', template: true, perWeek: 3, days: [0, 3, 5], title: 'Ягодицы и фигура', plate: [['glutes', 4], ['legs', 2], ['shoulders', 1], ['back', 1], ['abs', 1]],
     text: '12 недель, 3 тренировки: ягодицы, ноги, плечи, спина и пресс. Подтянутая фигура и форма ягодиц без цели похудеть.' },
   { id: 'home-bodyweight', template: true, perWeek: 3, days: [0, 2, 4], title: 'Дома без железа', plate: [['chest', 2], ['legs', 2], ['back', 1], ['glutes', 1], ['abs', 1]],
@@ -535,12 +537,12 @@ function genProgram(tpl, days, start = startOfDay(Date.now())) {
   if (!isObj(tpl) || !isObj(tpl.days) || !Array.isArray(tpl.weekPhases) || !Array.isArray(tpl.dayTypes) || !tpl.dayTypes.length) return null;
   const weeks = vInt(tpl.weeks, 1, 52) || 12;
   const mon = startOfDay(start); mon.setDate(mon.getDate() - dowOf(start));
-  const sessions = []; let i = 0;
+  const sessions = []; let i = 0; const sd = [...days].sort((x, y) => x - y); // byWeekday: тип дня по месту в неделе (Пн — A, Чт — B, Сб — C)
   for (const d = startOfDay(start); ; d.setDate(d.getDate() + 1)) {
     const week = Math.floor(Math.round((d - mon) / 864e5) / 7) + 1;
     if (week > weeks) break;
     if (!days.includes(dowOf(d))) continue;
-    const phase = tpl.weekPhases[week - 1], type = String(tpl.dayTypes[i++ % tpl.dayTypes.length]);
+    const phase = tpl.weekPhases[week - 1], type = String(tpl.dayTypes[(tpl.byWeekday ? sd.indexOf(dowOf(d)) : i++) % tpl.dayTypes.length]);
     const day = tpl.days[type], ph = isObj(day) && isObj(day.phases) ? day.phases[phase] : null; if (!isObj(ph)) continue;
     sessions.push({ date: dk(d), type, title: ph.title || day.title, note: ph.note || (isObj(tpl.phaseNotes) ? tpl.phaseNotes[phase] : '') || '', items: ph.items });
   }

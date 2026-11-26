@@ -1,0 +1,2628 @@
+{
+ "kind": "template",
+ "id": "bench-100",
+ "title": "Жим лёжа 100 кг",
+ "weeks": 12,
+ "perWeek": 3,
+ "defaultDays": [
+  0,
+  3,
+  5
+ ],
+ "dayTypes": [
+  "A",
+  "B",
+  "C"
+ ],
+ "byWeekday": true,
+ "text": "12 недель, 3 тренировки: жим с паузой, узкий хват и тяжёлый жим, плюс спина, плечи и ноги для баланса. Для тех, кто жмёт 90–95 кг на раз. Тест на 100 кг в конце.",
+ "plate": [
+  [
+   "chest",
+   3
+  ],
+  [
+   "triceps",
+   1
+  ],
+  [
+   "back",
+   2
+  ],
+  [
+   "shoulders",
+   1
+  ],
+  [
+   "legs",
+   1
+  ]
+ ],
+ "weekPhases": [
+  "cal",
+  "acc1",
+  "acc2",
+  "acc3",
+  "dl",
+  "int1",
+  "int2",
+  "int3",
+  "dl2",
+  "pk1",
+  "pk2",
+  "tap"
+ ],
+ "blocks": [
+  {
+   "name": "Калибровка",
+   "from": 1,
+   "to": 1
+  },
+  {
+   "name": "Блок 1: объём (пятёрки)",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "name": "Разгрузка",
+   "from": 5,
+   "to": 5
+  },
+  {
+   "name": "Блок 2: тройки и единицы",
+   "from": 6,
+   "to": 8
+  },
+  {
+   "name": "Разгрузка",
+   "from": 9,
+   "to": 9
+  },
+  {
+   "name": "Блок 3: пик и тест",
+   "from": 10,
+   "to": 12
+  }
+ ],
+ "phaseNotes": {
+  "cal": "Калибровка: на тренировке «Тяжёлый жим» найди вес, который идёт на 3 повтора с RPE 8. Если это 80 кг ± 2,5 — веса программы тебе подходят. Иначе сдвигай все веса жима на ту же разницу.",
+  "acc1": "Объём: пятёрки на RPE 7–8. Техника и скорость важнее веса.",
+  "acc2": "Объём: +2,5 кг к прошлой неделе.",
+  "acc3": "Объём: последняя тяжёлая неделя блока.",
+  "dl": "Разгрузка: подходов меньше, веса легче. Восстанавливаемся перед тяжёлым блоком.",
+  "int1": "Тройки: вес растёт, повторов меньше.",
+  "int2": "Двойки: работаем ближе к максимуму.",
+  "int3": "Первая тяжёлая единица.",
+  "dl2": "Разгрузка перед пиком.",
+  "pk1": "Пик: тяжёлая единица 95 кг только со страховкой.",
+  "pk2": "Опенер: 90 кг должны лететь. Объём низкий.",
+  "tap": "Подводка к тесту: всё легко и быстро, высыпайся."
+ },
+ "days": {
+  "A": {
+   "title": "Жим с паузой + спина",
+   "phases": {
+    "cal": {
+     "title": "Жим с паузой (калибровка)",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 6,
+         "note": "пауза 1 с на груди, подбор: RPE 7 (ориентир 65)"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "acc1": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 5,
+         "reps": 5,
+         "kg": 67.5,
+         "note": "пауза 1 с, RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "acc2": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 5,
+         "reps": 5,
+         "kg": 70,
+         "note": "пауза 1 с, RPE 7–7,5"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "acc3": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 5,
+         "reps": 5,
+         "kg": 72.5,
+         "note": "пауза 1 с, RPE 7,5–8"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "dl": {
+     "title": "Жим с паузой, разгрузка",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "kg": 62.5,
+         "note": "пауза 1 с, разгрузка"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 6,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "int1": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 4,
+         "kg": 75,
+         "note": "пауза 1 с, RPE 7,5"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "int2": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 3,
+         "kg": 77.5,
+         "note": "пауза 1 с, RPE 7,5–8"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "int3": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 3,
+         "kg": 80,
+         "note": "пауза 1 с, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "dl2": {
+     "title": "Жим с паузой, разгрузка",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 67.5,
+         "note": "пауза 1 с, легко"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 6,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "pk1": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 77.5,
+         "note": "пауза 1 с, RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 8,
+         "note": "RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "pk2": {
+     "title": "Жим с паузой + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 2,
+         "kg": 77.5,
+         "note": "пауза 1 с, быстро"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей на наклонной",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 8,
+         "note": "RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Разгибания на блоке",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    },
+    "tap": {
+     "title": "Жим с паузой, подводка",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 67.5,
+         "note": "пауза 1 с, легко, только скорость"
+        }
+       ]
+      },
+      {
+       "ex": "Подтягивания",
+       "group": "back",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 6,
+         "note": "6–8, можно с резиной"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга гантели одной рукой",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 10,
+         "note": "на каждую руку"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга каната к лицу",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15,
+         "note": "или махи в наклоне"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "B": {
+   "title": "Узкий хват + присед",
+   "phases": {
+    "cal": {
+     "title": "Узкий хват + присед (калибровка)",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "note": "хват на ширине плеч, локти вдоль корпуса. подбор: RPE 7 (ориентир 57,5)"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "acc1": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "kg": 57.5,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "acc2": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "kg": 60,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 7–7,5"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "acc3": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8,
+         "kg": 62.5,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "dl": {
+     "title": "Узкий хват, разгрузка",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 6,
+         "kg": 55,
+         "note": "хват на ширине плеч, локти вдоль корпуса. разгрузка"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "int1": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 6,
+         "kg": 65,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 7,5"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "int2": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 6,
+         "kg": 67.5,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "int3": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 5,
+         "kg": 70,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "dl2": {
+     "title": "Узкий хват, разгрузка",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "kg": 57.5,
+         "note": "хват на ширине плеч, локти вдоль корпуса. легко"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "pk1": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "kg": 65,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "pk2": {
+     "title": "Узкий хват + присед + плечи",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 4,
+         "kg": 62.5,
+         "note": "хват на ширине плеч, локти вдоль корпуса. RPE 7"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в стороны",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      },
+      {
+       "ex": "Молотки",
+       "group": "biceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 12
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    },
+    "tap": {
+     "title": "Узкий хват, подводка",
+     "items": [
+      {
+       "ex": "Жим узким хватом",
+       "group": "triceps",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 5,
+         "kg": 52.5,
+         "note": "хват на ширине плеч, локти вдоль корпуса. легко"
+        }
+       ]
+      },
+      {
+       "ex": "Приседания со штангой",
+       "group": "legs",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 5,
+         "note": "RPE 7, ноги держим, не убиваем"
+        }
+       ]
+      },
+      {
+       "ex": "Жим гантелей сидя",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 10,
+         "note": "8–10, RPE 8"
+        }
+       ]
+      },
+      {
+       "ex": "Планка",
+       "group": "abs",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 40,
+         "note": "секунды"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "C": {
+   "title": "Тяжёлый жим + спина",
+   "phases": {
+    "cal": {
+     "title": "Тяжёлый жим (калибровка)",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 3,
+         "note": "верхний подход RPE 8: подбор (ориентир 80)"
+        },
+        {
+         "n": 3,
+         "reps": 5,
+         "note": "−10% от верхнего"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "acc1": {
+     "title": "Тяжёлый жим + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 5,
+         "kg": 75,
+         "note": "верхний, RPE 7–8"
+        },
+        {
+         "n": 4,
+         "reps": 5,
+         "kg": 70
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "acc2": {
+     "title": "Тяжёлый жим + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 5,
+         "kg": 77.5,
+         "note": "верхний, RPE 8"
+        },
+        {
+         "n": 4,
+         "reps": 5,
+         "kg": 70
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "acc3": {
+     "title": "Тяжёлый жим + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 5,
+         "kg": 80,
+         "note": "верхний, RPE 8–8,5"
+        },
+        {
+         "n": 4,
+         "reps": 5,
+         "kg": 72.5
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "dl": {
+     "title": "Жим, разгрузка",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 70,
+         "note": "разгрузка, быстро"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "int1": {
+     "title": "Тяжёлый жим + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 3,
+         "kg": 85,
+         "note": "верхний, RPE 8"
+        },
+        {
+         "n": 3,
+         "reps": 4,
+         "kg": 75
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "int2": {
+     "title": "Тяжёлый жим + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 2,
+         "kg": 87.5,
+         "note": "верхний, RPE 8–8,5"
+        },
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 77.5
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "int3": {
+     "title": "Тяжёлый жим + спина",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 1,
+         "kg": 92.5,
+         "note": "тяжёлая единица, RPE 8,5"
+        },
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 80
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "dl2": {
+     "title": "Жим, разгрузка",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 1,
+         "kg": 85,
+         "note": "легко, RPE ≤ 7"
+        },
+        {
+         "n": 3,
+         "reps": 3,
+         "kg": 72.5
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "pk1": {
+     "title": "Тяжёлая единица",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 1,
+         "kg": 95,
+         "note": "тяжёлая единица, RPE 9, со страховкой"
+        },
+        {
+         "n": 2,
+         "reps": 2,
+         "kg": 85
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 4,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Отжимания на брусьях",
+       "group": "chest",
+       "type": "bodyweight",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 10,
+         "note": "8–10, можно с весом"
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "pk2": {
+     "title": "Опенер",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 1,
+         "kg": 90,
+         "note": "опенер для теста, RPE 7"
+        },
+        {
+         "n": 3,
+         "reps": 2,
+         "kg": 80,
+         "note": "быстро"
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    },
+    "tap": {
+     "title": "Жим, подводка",
+     "items": [
+      {
+       "ex": "Жим лёжа",
+       "group": "chest",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 1,
+         "reps": 1,
+         "kg": 85,
+         "note": "легко"
+        },
+        {
+         "n": 2,
+         "reps": 2,
+         "kg": 75
+        }
+       ]
+      },
+      {
+       "ex": "Тяга верхнего блока",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 3,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Тяга штанги в наклоне",
+       "group": "back",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 8
+        }
+       ]
+      },
+      {
+       "ex": "Махи в наклоне",
+       "group": "shoulders",
+       "type": "strength",
+       "scheme": [
+        {
+         "n": 2,
+         "reps": 15
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "test": {
+  "type": "T",
+  "title": "Тест: жим 100 кг",
+  "note": "Разминка: гриф×10, 50×5, 70×3, 80×1, 87,5×1. Три попытки, отдых 4–5 минут. Только со страховкой.",
+  "items": [
+   {
+    "ex": "Жим лёжа",
+    "group": "chest",
+    "type": "strength",
+    "scheme": [
+     {
+      "n": 1,
+      "reps": 1,
+      "kg": 92.5,
+      "note": "1-я попытка: уверенно"
+     },
+     {
+      "n": 1,
+      "reps": 1,
+      "kg": 97.5,
+      "note": "2-я попытка"
+     },
+     {
+      "n": 1,
+      "reps": 1,
+      "kg": 100,
+      "note": "3-я: только если 97,5 шло уверенно, иначе 95"
+     }
+    ]
+   }
+  ]
+ },
+ "goal": {
+  "ex": "Жим лёжа",
+  "kg": 100,
+  "maxReps": 6
+ },
+ "chartTitle": "Жим лёжа: расчётный максимум",
+ "rules": [
+  "RPE 10 — больше ни одного повтора, RPE 8 — оставалось ещё два. До отказа в жиме не работаем.",
+  "Веса в плане — для старта 90–95 кг на раз. Калибровка показала другой уровень — сдвинь все веса жима на эту разницу.",
+  "Верхний подход в «Тяжёлом жиме» идёт легче плана на 1 RPE и больше — дальше +2,5 кг ко всем весам жима. Тяжелее на 2 RPE или срыв — −5 кг.",
+  "Техника: лопатки сведены и опущены, ноги упираются в пол, гриф касается низа груди, пауза — штанга неподвижна на груди.",
+  "Тяжёлые подходы (от 90% максимума) только со страховкой.",
+  "Пропущенную тренировку не догоняем, идём дальше по расписанию. Пропустил неделю — повтори её.",
+  "Боль в плече или локте — снизь вес и сузь амплитуду, не терпи. Мышечная усталость — нормально."
+ ],
+ "coachNote": "Неделя 1 — калибровка: на тренировке «Тяжёлый жим» найди вес на 3 повтора с RPE 8. Ориентир — 80 кг. Цель программы: 100 кг на раз на тесте в конце 12-й недели."
+}

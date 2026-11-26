@@ -135,7 +135,6 @@ function progStartKey(p: Program) {
 
 export function progBase(u: UserData, p: Program): number | null {
   if (p.base1RM) return p.base1RM;
-  if (p.goal.kg) return p.goal.kg; // так же, как в приложении
   const ex = exByName(u, p.goal.ex); if (!ex) return null;
   const from = keyToUTC(progStartKey(p)) - DAY;
   const ws = finished(u).filter((w) => w.start >= from && w.entries.some((e) => e.exId === ex.id && e.sets.some((x) => setVal(p, x))))
@@ -372,6 +371,7 @@ export let TEMPLATES: TplMeta[] = [
   { id: "novice-fullbody", title: "Новичок: всё тело", perWeek: 3, days: [0, 2, 4], text: "3 тренировки в неделю, всё тело. Учимся технике базовых упражнений." },
   { id: "mass-upper-lower", title: "Масса: верх/низ", perWeek: 4, days: [0, 1, 3, 4], text: "4 тренировки: верх и низ по очереди, 8–12 повторов." },
   { id: "strength-waves", title: "Сила: присед, жим, тяга", perWeek: 4, days: [0, 1, 3, 4], text: "4 тренировки, волны 5–3–1 по RPE, тест максимумов в конце." },
+  { id: "bench-100", title: "Жим лёжа 100 кг", perWeek: 3, days: [0, 3, 5], text: "3 тренировки: жим с паузой, узкий хват, тяжёлый жим. Для тех, кто жмёт 90–95 кг на раз, тест на 100 кг в конце." },
   { id: "glutes-figure", title: "Ягодицы и фигура", perWeek: 3, days: [0, 3, 5], text: "3 тренировки: ягодицы, ноги, плечи и пресс. Подтянутая фигура без цели похудеть." },
   { id: "home-bodyweight", title: "Дома без железа", perWeek: 3, days: [0, 2, 4], text: "3 тренировки дома, нужны пол, стул и стол или турник." },
 ];
@@ -391,12 +391,12 @@ export function genProgram(tpl: any, days: number[], startKey: string): Program 
   if (!tpl?.days || !Array.isArray(tpl.weekPhases) || !Array.isArray(tpl.dayTypes) || !tpl.dayTypes.length) return null;
   const weeks = Number(tpl.weeks) || 12, mon = weekStart(startKey);
   const sessions: Session[] = [];
-  let i = 0;
+  let i = 0; const sd = [...days].sort((x, y) => x - y); // byWeekday: тип дня по месту в неделе
   for (let d = startKey; ; d = addDays(d, 1)) {
     const week = Math.floor(daysBetween(mon, d) / 7) + 1;
     if (week > weeks) break;
     if (!days.includes(dowOfKey(d))) continue;
-    const phase = tpl.weekPhases[week - 1], type = String(tpl.dayTypes[i++ % tpl.dayTypes.length]);
+    const phase = tpl.weekPhases[week - 1], type = String(tpl.dayTypes[(tpl.byWeekday ? sd.indexOf(dowOfKey(d)) : i++) % tpl.dayTypes.length]);
     const day = tpl.days[type], ph = day?.phases?.[phase];
     if (!ph) continue;
     sessions.push({ id: d, date: d, type, title: ph.title || day.title, note: ph.note || tpl.phaseNotes?.[phase] || "", items: ph.items });
